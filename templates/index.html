@@ -3,76 +3,242 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>BriefVault — Shareable Cards & AI Polish</title>
+  <title>BriefVault</title>
   <style>
-    :root { --bg:#0b0d12; --panel:#131722; --border:#242b3d; --text:#eef2ff; --muted:#94a3b8; --accent:#7c3aed; }
-    * { box-sizing: border-box; }
-    body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); }
-    .wrap { max-width: 860px; margin: 0 auto; padding: 32px 18px; }
-    .top { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:24px; }
-    .badge { font-size:12px; padding:4px 10px; border:1px solid var(--border); border-radius:999px; color:var(--muted); }
-    .panel { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:18px; }
-    input, textarea { width:100%; background:#0c1018; color:var(--text); border:1px solid var(--border); border-radius:10px; padding:11px 12px; margin-bottom:10px; font:inherit; }
-    textarea { min-height:120px; resize:vertical; }
-    .row { display:grid; grid-template-columns: 2fr 1fr; gap:10px; }
-    .actions { display:flex; flex-wrap:wrap; gap:8px; }
-    button { background:var(--accent); color:#fff; border:0; border-radius:10px; padding:10px 14px; font-weight:600; cursor:pointer; }
-    button.secondary { background:#1e2536; border:1px solid var(--border); }
-    .grid { display:grid; gap:12px; }
-    .card { display:block; text-decoration:none; color:inherit; background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px; }
-    .card:hover { border-color:var(--accent); }
-    .meta { display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-bottom:6px; }
-    pre { white-space:pre-wrap; margin:0; font-family:inherit; line-height:1.5; }
+    :root {
+      --bg: #090a0f;
+      --surface: #12151e;
+      --surface-hover: #181c28;
+      --surface-active: #1f2433;
+      --input-bg: #0d0f16;
+      --text: #f3f5f9;
+      --muted: #8b93a7;
+      --accent: #7c3aed;
+      --accent-hover: #6d28d9;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 2px;
+    }
+    .pill {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .pill.on {
+      color: #c4b5fd;
+      background: rgba(124, 58, 237, 0.16);
+    }
+    .panel {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+    input, textarea {
+      width: 100%;
+      background: var(--input-bg);
+      color: var(--text);
+      border: none;
+      outline: none;
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      font: inherit;
+      font-size: 14px;
+      transition: background 0.15s ease;
+    }
+    input::placeholder, textarea::placeholder { color: #5b6275; }
+    input:focus, textarea:focus { background: #141824; }
+    textarea { min-height: 128px; resize: vertical; }
+    .row {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 560px) {
+      .row { grid-template-columns: 1fr; gap: 0; }
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.08s ease;
+    }
+    button:hover { background: var(--accent-hover); }
+    button:active { transform: scale(0.98); }
+    button.secondary {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+    button.secondary:hover { background: var(--surface-active); }
+    .link-muted {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .link-muted:hover { color: var(--text); background: var(--surface-hover); }
+    .grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 18px 20px;
+      transition: background 0.15s ease, transform 0.08s ease;
+    }
+    .card:hover { background: var(--surface-hover); }
+    .card:active { background: var(--surface-active); transform: scale(0.995); }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .tag {
+      color: #a78bfa;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .card-preview {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    pre {
+      white-space: pre-wrap;
+      margin: 0;
+      font-family: inherit;
+      font-size: 15px;
+      color: #d6dceb;
+      line-height: 1.6;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="top">
       <div>
-        <h1 style="margin:0;font-size:24px;">BriefVault</h1>
-        <div style="color:var(--muted);font-size:14px;">Turn raw notes, briefs, or study cards into shareable links.</div>
+        <h1>BriefVault</h1>
+        <div class="subtitle">Clean, instant briefs.</div>
       </div>
-      <span class="badge">{% if ai_enabled %}Groq AI: ON{% else %}Groq AI: Add GROQ_API_KEY{% endif %}</span>
+      <span class="pill {% if ai_enabled %}on{% endif %}">
+        {% if ai_enabled %}AI Ready{% else %}AI Standby{% endif %}
+      </span>
     </div>
 
     {% if active_card %}
     <div class="panel">
-      <div class="meta"><span>{{ active_card.tag }}</span><span>/c/{{ active_card.id }}</span></div>
-      <h2 style="margin:0 0 10px;">{{ active_card.title }}</h2>
+      <div class="meta">
+        <span class="tag">{{ active_card.tag }}</span>
+        <span>{{ active_card.id }}</span>
+      </div>
+      <h2 style="margin:0 0 12px;font-size:20px;letter-spacing:-0.01em;">{{ active_card.title }}</h2>
       <pre id="shareText">{{ active_card.body }}</pre>
-      <div class="actions" style="margin-top:14px;">
-        <button class="secondary" type="button" onclick="copyShare()">Copy Share Link</button>
-        <a href="/" style="color:var(--muted);align-self:center;font-size:14px;">+ New Card</a>
+      <div class="actions" style="margin-top:18px;">
+        <button class="secondary" type="button" id="copyBtn" onclick="copyShare()">Copy link</button>
+        <a href="/" class="link-muted">New brief</a>
       </div>
     </div>
     {% endif %}
 
     <form class="panel" method="POST">
       <div class="row">
-        <input name="title" placeholder="Title (e.g., Client Landing Page Scope or ANA 201 Summary)" required />
-        <input name="tag" placeholder="Tag (SCOPE, STUDY, API)" />
+        <input name="title" placeholder="Title" required />
+        <input name="tag" placeholder="Label" />
       </div>
-      <textarea name="body" placeholder="Paste raw notes, requirements, or bullet points..." required></textarea>
+      <textarea name="body" placeholder="Write or paste your content..." required></textarea>
       <div class="actions">
-        <button type="submit" name="action" value="save">Save & Get Link</button>
-        <button class="secondary" type="submit" name="action" value="summarize">AI Summarize & Save</button>
-        <button class="secondary" type="submit" name="action" value="executive">AI Executive Brief & Save</button>
+        <button type="submit" name="action" value="save">Publish</button>
+        <button class="secondary" type="submit" name="action" value="summarize">Summarize</button>
+        <button class="secondary" type="submit" name="action" value="executive">Refine</button>
       </div>
     </form>
 
+    {% if cards %}
     <div class="grid">
       {% for card in cards %}
       <a class="card" href="/c/{{ card.id }}">
-        <div class="meta"><span>{{ card.tag }}</span><span>/c/{{ card.id }}</span></div>
-        <strong>{{ card.title }}</strong>
-        <p style="margin:6px 0 0;color:var(--muted);font-size:14px;">{{ card.body[:180] }}</p>
+        <div class="meta">
+          <span class="tag">{{ card.tag }}</span>
+          <span>{{ card.id }}</span>
+        </div>
+        <div class="card-title">{{ card.title }}</div>
+        <p class="card-preview">{{ card.body[:160] }}</p>
       </a>
       {% endfor %}
     </div>
+    {% endif %}
   </div>
   <script>
     function copyShare() {
-      navigator.clipboard?.writeText(window.location.href);
+      const btn = document.getElementById("copyBtn");
+      navigator.clipboard?.writeText(window.location.href).then(() => {
+        if (!btn) return;
+        const orig = btn.textContent;
+        btn.textContent = "Copied";
+        setTimeout(() => btn.textContent = orig, 1500);
+      });
     }
   </script>
 </body>

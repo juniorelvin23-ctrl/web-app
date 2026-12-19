@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, jsonify
 import os
 
 app = Flask(__name__)
@@ -14,6 +14,10 @@ def home():
         </body>
     </html>
     """
+
+@app.route("/health")
+def health():
+    return jsonify(status="ok", service="web-app"), 200
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
